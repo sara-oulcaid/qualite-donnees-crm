@@ -30,9 +30,17 @@ La règle exacte ne se trompe jamais, mais elle rate 7 doublons sur 10. En compa
 4. **Comparaison champ par champ** : Jaro-Winkler pour les noms et les villes, Damerau-Levenshtein pour les dates et codes postaux (repère deux chiffres inversés), ressemblance de mots triés pour l'adresse (RapidFuzz).
 5. **Trois méthodes comparées** sur des clients jamais vus par le modèle : règle exacte, score moyen, régression logistique.
 6. **Fiche maîtresse** (golden record, principe du Master Data Management) : les doublons sont regroupés, puis chaque champ garde la valeur la plus fréquente du groupe.
-7. **Export Salesforce** : fichier [`export/contacts_salesforce.csv`](export/contacts_salesforce.csv) avec les champs standard de l'objet Contact (FirstName, LastName, MailingStreet…), prêt pour l'assistant d'importation de données.
+7. **Import Salesforce** : fiches maîtresses exportées avec les champs standard de l'objet Contact (FirstName, LastName, MailingStreet…) et importées dans Salesforce.
 
 ![Défauts](figures/01_defauts.png)
+
+## Import dans Salesforce
+
+Les 2 001 fiches maîtresses ont été importées dans une organisation Salesforce (Developer Edition) avec l'assistant d'importation de données : objet Contact, champs standard, et pour chaque contact une description qui indique combien de fiches ont été fusionnées. Fichier importé : [`export/contacts_salesforce_import.csv`](export/contacts_salesforce_import.csv).
+
+![Contacts dans Salesforce](figures/04_salesforce_contacts.png)
+
+Un cas instructif : les deux « Aaliyah Huddy » visibles dans la liste sont en réalité la même cliente. L'une des fiches cumule trois erreurs (numéro de rue, ville mal saisie, date de naissance fausse) : le modèle ne l'a pas fusionnée, et la règle de doublons standard de Salesforce non plus (« aucun doublon trouvé »). C'est le genre de paire incertaine qui doit passer par une vérification manuelle.
 
 ## Limites
 
